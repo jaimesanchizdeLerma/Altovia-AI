@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Altovia AI: proyecto de portfolio full-stack con asistente IA, API Node.js, checkout de demostración y panel de operaciones.">
+  <meta name="theme-color" content="#071a14">
+  <title>Altovia AI — SaaS de atención inteligente</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071a14'/%3E%3Cpath d='M14 44 L32 12 L50 44' stroke='%23d4af37' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 34 H42' stroke='%23d4af37' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/showcase.css">
+</head>
+<body class="portfolio-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Altovia AI, inicio">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c261d"/><path d="M14 44 L32 12 L50 44" stroke="#d4af37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34 H42" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/></svg>
+        <span><span class="logo-word">Alt<em>ovia</em></span><span class="logo-sub">AI · SaaS showcase</span></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#capabilities">Capacidades</a>
+        <a href="#architecture">Arquitectura</a>
+        <a href="#engineering">Ingeniería</a>
+      </nav>
+      <a class="btn btn-gold" href="demo.html">Abrir demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portfolio-hero">
+      <div class="container portfolio-hero-grid">
+        <div class="portfolio-copy">
+          <span class="portfolio-badge"><span class="status-dot"></span> PORTFOLIO BUILD · FULL-STACK · IA</span>
+          <h1>Atención inteligente.<br><span class="gold">Operaciones bajo control.</span></h1>
+          <p class="lede">Un SaaS demostrable para negocios locales: asistente conversacional conectado a una base de conocimiento de ejemplo, flujo de pedidos con validación en servidor y panel operativo protegido.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-gold btn-lg" href="demo.html">Probar asistente IA <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost btn-lg" href="admin.html">Ver panel de operaciones</a>
+          </div>
+          <p class="portfolio-disclaimer"><strong>Entorno de portfolio:</strong> datos sintéticos, sin pagos ni avisos reales. El proveedor local funciona sin API key; la integración LLM es opcional y se configura solo en el servidor.</p>
+        </div>
+
+        <aside class="product-preview" aria-label="Vista de ejemplo del asistente">
+          <div class="preview-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>altovia-ai / assistant</span><span class="preview-live">DEMO</span></div>
+          <div class="preview-content">
+            <div class="preview-heading"><span class="preview-avatar">A</span><div><strong>Asistente del negocio</strong><small>Conocimiento acotado · fallback seguro</small></div></div>
+            <div class="preview-bubble user-bubble">¿Tenéis horario el sábado?</div>
+            <div class="preview-bubble ai-bubble">El horario de muestra es de lunes a sábado, de 09:30 a 20:00. Es un dato ficticio de esta demo.</div>
+            <div class="preview-input"><span>Pregunta al asistente…</span><b aria-hidden="true">➤</b></div>
+            <div class="preview-metrics"><div><b>01</b><span>AI adapter</span></div><div><b>02</b><span>API routes</span></div><div><b>03</b><span>Order states</span></div></div>
+          </div>
+        </aside>
+      </div>
+      <div class="container stack-strip" aria-label="Tecnologías">
+        <span>Node.js 20</span><i></i><span>Vanilla JavaScript</span><i></i><span>OpenAI-compatible API</span><i></i><span>Supabase Edge Functions</span><i></i><span>Google Apps Script template</span>
+      </div>
+    </section>
+
+    <section id="capabilities" class="portfolio-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Producto ejecutable</p>
+          <h2>Más que una landing: un flujo SaaS completo.</h2>
+          <p>Arranca en local sin instalar dependencias. El modo demo es autónomo; las integraciones externas se activan de forma explícita.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card"><span class="capability-icon">✦</span><h3>Asistente IA con guardrails</h3><p>Provider mock determinista por defecto; adapter LLM opcional por backend. El prompt usa conocimiento de servidor y deriva cuando no hay datos confirmados.</p><a href="demo.html">Probar conversación <span aria-hidden="true">→</span></a></article>
+          <article class="capability-card"><span class="capability-icon">↗</span><h3>Pedidos server-authoritative</h3><p>Validación de campos, honeypot, referencia única y precio calculado en el servidor. El checkout no recoge tarjetas y no inicia pagos.</p><a href="pago.html?plan=negocio">Abrir checkout demo <span aria-hidden="true">→</span></a></article>
+          <article class="capability-card"><span class="capability-icon">▦</span><h3>Panel operativo protegido</h3><p>Autenticación por cabecera, KPIs, filtros y transiciones explícitas de estado. El almacenamiento local contiene únicamente registros sintéticos.</p><a href="admin.html">Explorar panel <span aria-hidden="true">→</span></a></article>
+          <article class="capability-card"><span class="capability-icon">⌘</span><h3>Backend e integraciones</h3><p>API Node nativa, persistencia demo con escritura atómica, límites por IP y plantillas de Edge Functions Supabase y Gmail sin credenciales.</p><a href="docs/recruiter-brief.md">Guía para revisar el proyecto <span aria-hidden="true">→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="architecture-section">
+      <div class="container architecture-layout">
+        <div>
+          <p class="kicker">Arquitectura</p>
+          <h2>Una frontera clara entre UI, lógica y secretos.</h2>
+          <p class="architecture-lede">El navegador solo conoce rutas relativas. Los secretos del proveedor IA y de administración permanecen fuera del bundle del cliente. El proyecto incluye una API local funcional y plantillas serverless para el backend Supabase.</p>
+          <div class="architecture-links">
+            <a href="src/app.mjs">API HTTP</a><a href="src/assistant.mjs">AI adapter</a><a href="src/store.mjs">Store demo</a><a href="supabase/migrations/202611110001_orders.sql">Schema SQL</a>
+          </div>
+        </div>
+        <div class="flow-card" role="img" aria-label="Flujo de arquitectura: interfaz web, API Node, asistente IA, almacenamiento demo o Supabase">
+          <div class="flow-node"><span>01</span><div><strong>Browser UI</strong><small>HTML · CSS · JS</small></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-node active"><span>02</span><div><strong>Node API</strong><small>validation · auth · rate limit</small></div></div>
+          <div class="flow-branches"><div class="flow-node"><span>03A</span><div><strong>AI adapter</strong><small>mock / OpenAI-compatible</small></div></div><div class="flow-node"><span>03B</span><div><strong>Data adapter</strong><small>local demo / Supabase templates</small></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering" class="portfolio-section engineering-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Calidad de ingeniería</p>
+          <h2>Decisiones que se pueden revisar en el código.</h2>
+          <p>La documentación separa lo implementado, lo simulado y lo que requiere servicios externos.</p>
+        </div>
+        <div class="engineering-grid">
+          <div class="engineering-item"><b>Seguridad</b><span>Claves solo en servidor · comparación constante · validación por allowlist · CSP y cabeceras de seguridad</span></div>
+          <div class="engineering-item"><b>Resiliencia</b><span>Timeout de IA · errores normalizados · referencias con aleatoriedad criptográfica · persistencia atómica</span></div>
+          <div class="engineering-item"><b>Pruebas</b><span>Node test runner · API end-to-end local · suite sin servicios externos ni dependencias npm</span></div>
+          <div class="engineering-item"><b>CI</b><span>GitHub Actions · Node 20 · comprobación sintáctica y tests en push y pull request</span></div>
+        </div>
+        <div class="portfolio-cta">
+          <div><h3>Explora el repositorio.</h3><p>README bilingüe, arquitectura, seguridad, migración SQL y código listo para inspeccionar.</p></div>
+          <a class="btn btn-gold" href="README.md">Abrir README</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Altovia AI · Proyecto de portfolio · No es un servicio comercial activo.</span>
+      <nav aria-label="Enlaces de proyecto"><a href="README.md">README</a> · <a href="demo.html">Demo</a> · <a href="privacidad.html">Aviso de demo</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

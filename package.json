@@ -1,0 +1,16 @@
+{
+  "name": "altovia-ai-saas-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio-ready local-first SaaS demo with AI assistant, checkout and operations panel",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check src/app.mjs && node --check src/assistant.mjs && node --check src/config.mjs && node --check src/pricing.mjs && node --check src/rate-limit.mjs && node --check src/store.mjs && node --check src/validation.mjs && node --check js/config.js && node --check js/checkout.js && node --check js/admin.js && node --check js/demo.js"
+  }
+}

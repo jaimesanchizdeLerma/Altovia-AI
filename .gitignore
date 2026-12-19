@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Runtime data (synthetic demo records are created on first run)
+.local/
+*.sqlite
+*.db
+*.log
+
+# Dependencies, caches, build output
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

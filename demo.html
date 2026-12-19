@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo interactiva — Altovia AI</title>
+<meta name="description" content="Prueba el asistente IA y el flujo de producto de Altovia AI. Portfolio demo con datos sintéticos, sin pagos ni reservas reales.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071a14'/%3E%3Cpath d='M14 44 L32 12 L50 44' stroke='%23d4af37' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 34 H42' stroke='%23d4af37' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Altovia, inicio">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c261d"/><path d="M14 44 L32 12 L50 44" stroke="#d4af37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34 H42" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/></svg>
+      <span><span class="logo-word">Alt<em>ovia</em></span><span class="logo-sub">AI · SaaS showcase</span></span>
+    </a>
+    <nav class="nav" aria-label="Navegación">
+      <a href="index.html#capabilities">Capacidades</a>
+      <a href="index.html#architecture">Arquitectura</a>
+      <a href="README.md">README</a>
+    </nav>
+    <a class="btn btn-gold" href="index.html#capabilities">Ver capacidades</a>
+  </div>
+</header>
+
+<main>
+<div class="page-hero">
+  <div class="container">
+    <p class="kicker">Demo interactiva</p>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.7rem)">Mira lo que recibirás<br><span style="color:var(--gold)">con tu negocio en el centro.</span></h1>
+    <p style="color:var(--muted);margin-top:.8rem;max-width:38rem;margin-inline:auto">Prueba un flujo de producto end-to-end con perfiles ficticios. El asistente usa una API local y un proveedor mock por defecto; no introduzcas datos reales ni confidenciales.</p>
+  </div>
+</div>
+
+<div class="container demo-shell" style="padding-bottom:5rem">
+  <div class="demo-banner" role="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.3 3.9 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span><strong>PORTFOLIO DEMO.</strong> Nombres y datos son sintéticos. El formulario no consulta la web indicada; el chat solo llega al backend local y, si se configura, al proveedor IA elegido.</span>
+  </div>
+
+  <ol class="stepper" aria-label="Pasos de la demo">
+    <li class="s active" id="stepLbl1">1 · Tu negocio</li>
+    <li class="s" id="stepLbl2">2 · Preparando</li>
+    <li class="s" id="stepLbl3">3 · Tu paquete</li>
+  </ol>
+
+  <!-- ══ PASO 1 · FORMULARIO ══ -->
+  <form class="panel" id="demoForm" novalidate>
+    <div class="field">
+      <label for="bizName">Nombre de tu negocio *</label>
+      <input id="bizName" name="bizName" type="text" required maxlength="80" placeholder="Ej.: Clínica Dental Arcoíris" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="bizUrl">Web pública de tu negocio *</label>
+      <input id="bizUrl" name="bizUrl" type="text" required maxlength="200" inputmode="url" placeholder="https://www.tunegocio.com" aria-describedby="urlHint">
+      <span class="hint" id="urlHint">Solo información pública, la misma que vería cualquier cliente. No pedimos contraseñas ni acceso.</span>
+    </div>
+    <div class="field">
+      <label for="sector">Sector *</label>
+      <select id="sector" name="sector" required>
+        <option value="">Selecciona…</option>
+        <option>Salón de belleza y estética</option>
+        <option>Clínica dental</option>
+        <option>Fisioterapia y salud</option>
+        <option>Restaurante y cafetería</option>
+        <option>Taller y motor</option>
+        <option>Formación y academia</option>
+        <option>Otro comercio local</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="goal">¿Qué quieres conseguir primero?</label>
+      <select id="goal" name="goal">
+        <option>Llenar la agenda y recibir más reservas</option>
+        <option>Reducir ausencias con señal deducible</option>
+        <option>Atender dudas fuera de horario</option>
+        <option>Renovar la imagen y la web de mi negocio</option>
+      </select>
+    </div>
+    <p class="error-msg" id="formError" role="alert"></p>
+    <button type="submit" class="btn btn-gold btn-lg btn-block">Generar mi demo →</button>
+  </form>
+
+  <!-- ══ PASO 2 · ESCANEO SIMULADO ══ -->
+  <div class="panel" id="scanPanel" hidden aria-live="polite">
+    <h2 style="font-size:1.15rem;margin-bottom:.4rem">Preparando el universo de <span id="scanName" style="color:var(--gold)">tu negocio</span>…</h2>
+    <p style="color:var(--muted);font-size:.85rem">Simulación de cortesía. No se consulta el dominio indicado ni se generan entregables reales.</p>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><div class="progress-bar" id="progressBar"></div></div>
+    <ul class="scan-log" id="scanLog" aria-label="Registro de la simulación"></ul>
+  </div>
+
+  <!-- ══ PASO 3 · RESULTADO ══ -->
+  <div id="resultPanel" hidden>
+    <div class="panel" style="margin-bottom:1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+      <div>
+        <p class="kicker" style="margin-bottom:.2rem">Entrega ilustrativa</p>
+        <h2 style="font-size:1.3rem"><span id="resultName">Tu negocio</span>, listo para despegar <span class="mock-badge-demo">Demo</span></h2>
+      </div>
+      <button class="btn btn-ghost" id="restartDemo" type="button">↺ Empezar de nuevo</button>
+    </div>
+
+    <div class="mock-tabs" role="tablist" aria-label="Secciones del paquete">
+      <button class="mock-tab active" role="tab" aria-selected="true" data-pane="pane-web">🌐 Tu nueva web</button>
+      <button class="mock-tab" role="tab" aria-selected="false" data-pane="pane-chat">🤖 Tu asistente 24/7</button>
+      <button class="mock-tab" role="tab" aria-selected="false" data-pane="pane-cat">📖 Tu catálogo editorial</button>
+      <button class="mock-tab" role="tab" aria-selected="false" data-pane="pane-agenda">📅 Tu agenda con señal</button>
+      <button class="mock-tab" role="tab" aria-selected="false" data-pane="pane-panel">📊 Tu panel de recepción</button>
+      <button class="mock-tab" role="tab" aria-selected="false" data-pane="pane-pack">🎬 Tu pack comercial</button>
+    </div>
+
+    <!-- PANE WEB -->
+    <div class="mock-pane active" id="pane-web" role="tabpanel">
+      <div class="browser-mock">
+        <div class="browser-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="browser-url" id="mockUrl">tunegocio.com</span></div>
+        <div class="mock-body">
+          <div class="mock-hero">
+            <h4><span class="biz-fill">Tu Negocio</span></h4>
+            <p>Excelencia local, confianza total. Reserva en segundos y deja que te cuidemos como siempre has merecido.</p>
+            <span class="mock-btn">Reservar cita →</span>
+          </div>
+          <div class="mock-rows">
+            <div class="mock-row"><span>Hero editorial con tu propuesta de valor</span><b>✓ Incluido</b></div>
+            <div class="mock-row"><span>Catálogo visual con fichas y filtros</span><b>✓ Incluido</b></div>
+            <div class="mock-row"><span>Ubicación, horarios y contacto directo</span><b>✓ Incluido</b></div>
+            <div class="mock-row"><span>Diseño responsive y accesible</span><b>✓ Incluido</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE ASISTENTE -->
+    <div class="mock-pane" id="pane-chat" role="tabpanel">
+      <div class="chat-mock" aria-label="Chat de demostración">
+        <div class="chat-head">
+          <div class="chat-avatar">A</div>
+          <div><strong style="font-size:.85rem">Asistente de <span class="biz-fill">tu negocio</span></strong><small>● Demo local · proveedor IA configurable</small></div>
+        </div>
+        <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="chat-foot" id="chatForm">
+          <input id="chatInput" type="text" maxlength="600" placeholder="Escribe: horario, precios, reservar…" aria-label="Mensaje al asistente de demostración" autocomplete="off">
+          <button type="submit" aria-label="Enviar mensaje">➤</button>
+        </form>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:.6rem">Asistente conectado a la API local · proveedor mock por defecto.</p>
+    </div>
+
+    <!-- PANE CATÁLOGO -->
+    <div class="mock-pane" id="pane-cat" role="tabpanel">
+      <div class="panel">
+        <div class="mock-rows">
+          <div class="mock-row"><span><b>Servicio estrella</b><br>Ficha completa: qué incluye, duración orientativa, para quién y cómo reservar</span><b>desde 45 €*</b></div>
+          <div class="mock-row"><span><b>Experiencia completa</b><br>Ficha editorial premium con beneficios publicados y lenguaje prudente</span><b>desde 89 €*</b></div>
+          <div class="mock-row"><span><b>Mantenimiento</b><br>Programa de seguimiento con revisiones periódicas</span><b>Consultar*</b></div>
+        </div>
+        <p class="hint" style="margin-top:.7rem">* Precios sintéticos para mostrar el flujo. No son una oferta ni se cobra ningún importe.</p>
+      </div>
+    </div>
+
+    <!-- PANE AGENDA -->
+    <div class="mock-pane" id="pane-agenda" role="tabpanel">
+      <div class="panel">
+        <p class="hint" style="margin-bottom:.6rem">Agenda simulada; no crea reservas ni consulta calendarios.</p>
+        <label style="margin-bottom:.3rem;display:block">Elige un día:</label>
+        <div id="dayChips" style="display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.8rem"></div>
+        <label style="margin-bottom:.3rem;display:block">Elige una hora:</label>
+        <div id="slotChips" style="display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem"></div>
+        <button class="btn btn-gold btn-block" id="fakeBookBtn" type="button" disabled>Confirmar reserva de muestra (demo)</button>
+        <p id="fakeBookResult" style="margin-top:.7rem;font-size:.85rem;color:var(--ok);min-height:1.4em" role="status"></p>
+        <p class="hint" style="margin-top:.4rem">Componente visual de muestra; no solicita ni procesa pagos ni confirma una cita.</p>
+      </div>
+    </div>
+
+    <!-- PANE PANEL -->
+    <div class="mock-pane" id="pane-panel" role="tabpanel">
+      <div class="panel">
+        <div class="mock-rows">
+          <div class="mock-row"><span>Citas de hoy (ejemplo)</span><b>12</b></div>
+          <div class="mock-row"><span>Señales confirmadas hoy (ejemplo)</span><b>9 · 135 €*</b></div>
+          <div class="mock-row"><span>Recordatorios pendientes de enviar</span><b>3</b></div>
+          <div class="mock-row"><span>Asistencia histórica</span><b>Sin datos suficientes — nunca inventamos porcentajes</b></div>
+        </div>
+        <p class="hint" style="margin-top:.6rem">* Importes ficticios. El panel de este repositorio solo carga pedidos de demostración.</p>
+      </div>
+    </div>
+
+    <!-- PANE PACK -->
+    <div class="mock-pane" id="pane-pack" role="tabpanel">
+      <div class="panel">
+        <div class="mock-rows">
+          <div class="mock-row"><span>Presentación comercial para dirección (16:9)</span><b>✓ Incluida en NEGOCIO y PREMIER</b></div>
+          <div class="mock-row"><span>Vídeo comercial de 90 segundos</span><b>✓ Incluido en PREMIER</b></div>
+          <div class="mock-row"><span>Documentación y guía de puesta en marcha</span><b>✓ Incluida en todos los planes</b></div>
+          <div class="mock-row"><span>Guía editorial de servicios enlazable</span><b>✓ Incluida en NEGOCIO y PREMIER</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA POST-DEMO -->
+    <div class="panel" style="margin-top:1.2rem;text-align:center">
+      <h2 style="font-size:1.25rem">¿Te gusta lo que ves?</h2>
+      <p style="color:var(--muted);margin:.4rem 0 1rem;font-size:.92rem">Proyecto de portfolio: puedes probar el checkout de demo y revisar el backend local.</p>
+      <div class="hero-ctas" style="justify-content:center;margin:0">
+        <a class="btn btn-gold btn-lg" href="pago.html?plan=negocio">Crear pedido demo — desde 390 €</a>
+        <a class="btn btn-ghost btn-lg" href="index.html#architecture">Ver arquitectura</a>
+      </div>
+    </div>
+  </div><!-- /resultPanel -->
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Altovia AI · Portfolio demo · Sin servicio comercial activo</span>
+    <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></nav>
+  </div>
+</footer>
+
+<script src="js/demo.js"></script>
+</body>
+</html>

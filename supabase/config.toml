@@ -1,0 +1,10 @@
+project_id = "altovia-ai-saas-showcase"
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.admin-list]
+verify_jwt = false
+
+[functions.admin-update]
+verify_jwt = false

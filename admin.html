@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de operaciones demo — Altovia AI</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071a14'/%3E%3Cpath d='M14 44 L32 12 L50 44' stroke='%23d4af37' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 34 H42' stroke='%23d4af37' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.admin-wrap{max-width:1160px;margin:0 auto;padding:2rem 0 5rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.2rem 0}
+.kpi{background:var(--pine);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.kpi b{display:block;font-size:1.5rem;color:var(--gold-soft);font-family:var(--font-display);font-weight:400}
+.kpi span{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.orders{display:grid;gap:.7rem}
+.order{background:var(--pine);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center}
+.order h3{font-size:.98rem}
+.order .meta{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.order .meta a{color:var(--gold-soft);text-decoration:none}
+.pill{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.2rem .6rem;border:1px solid var(--line-strong);color:var(--gold-soft)}
+.pill.paid{color:var(--ok);border-color:rgba(61,220,151,.4)}
+.pill.in_production{color:#8ecae6;border-color:rgba(142,202,230,.4)}
+.pill.delivered{color:#9db3a6}
+.pill.cancelled{color:#ff8a8a;border-color:rgba(255,138,138,.4)}
+.order-actions{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.mini{border:1px solid var(--line-strong);background:transparent;color:var(--ivory);border-radius:8px;font-size:.75rem;padding:.35rem .7rem;cursor:pointer;transition:all .2s}
+.mini:hover{border-color:var(--gold);color:var(--gold-soft)}
+.mini.danger:hover{border-color:#ff8a8a;color:#ff8a8a}
+.mini.filter.active{background:var(--gold);border-color:var(--gold);color:#241a05;font-weight:700}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.gate{max-width:440px;margin:4rem auto;text-align:center}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.order{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Altovia, inicio">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c261d"/><path d="M14 44 L32 12 L50 44" stroke="#d4af37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34 H42" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/></svg>
+      <span><span class="logo-word">Alt<em>ovia</em></span><span class="logo-sub">AI · Portfolio demo</span></span>
+    </a>
+    <button class="btn btn-ghost" id="logoutBtn" hidden>Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="container admin-wrap">
+
+  <!-- Acceso -->
+  <form class="panel gate" id="gateForm">
+    <h1 style="font-size:1.5rem;margin-bottom:.4rem">Panel de recepción</h1>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Panel de portfolio con registros sintéticos. Introduce la clave local configurada en <code>ADMIN_KEY</code>.</p>
+    <div class="field"><label for="adminKey">Clave de acceso</label><input id="adminKey" type="password" autocomplete="current-password" required placeholder="local-demo-only"></div>
+    <p class="error-msg" id="gateError" role="alert"></p>
+    <button type="submit" class="btn btn-gold btn-block" id="gateBtn">Entrar</button>
+  </form>
+
+  <!-- Panel -->
+  <section id="panelApp" hidden aria-label="Pedidos de demostración">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div><p class="kicker" style="margin-bottom:.2rem">Altovia AI · Datos sintéticos</p><h1 style="font-size:1.6rem">Pedidos de demostración</h1></div>
+      <button class="btn btn-ghost" id="refreshBtn" type="button">↻ Actualizar</button>
+    </div>
+
+    <div class="kpis" aria-label="Resumen">
+      <div class="kpi"><b id="kTotal">0</b><span>Pedidos totales</span></div>
+      <div class="kpi"><b id="kPending">0</b><span>Pendientes de pago</span></div>
+      <div class="kpi"><b id="kProduction">0</b><span>En producción</span></div>
+      <div class="kpi"><b id="kRevenue">0 €</b><span>Facturación de muestra</span></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar por estado" id="filterBar">
+      <button class="mini filter active" data-filter="all">Todos</button>
+      <button class="mini filter" data-filter="pending_payment">Pendiente</button>
+      <button class="mini filter" data-filter="paid">Cobrado</button>
+      <button class="mini filter" data-filter="in_production">En producción</button>
+      <button class="mini filter" data-filter="delivered">Entregado</button>
+      <button class="mini filter" data-filter="cancelled">Cancelado</button>
+    </div>
+
+    <p class="error-msg" id="panelError" role="alert"></p>
+    <div class="orders" id="ordersList" aria-live="polite"></div>
+    <p class="hint" id="emptyState" hidden style="text-align:center;margin-top:2rem">Todavía no hay pedidos con este filtro. Cuando llegue el primero aparecerá aquí al instante.</p>
+    <p class="hint" style="margin-top:1rem;text-align:center">Actualización automática cada 30 s · Clave local en sessionStorage · No usar en producción.</p>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
