@@ -1,5 +1,7 @@
 # Altovia AI — SaaS de atención inteligente (portfolio showcase)
 
+**Demo pública:** https://jaimesanchizdeLerma.github.io/Altovia-AI/
+
 **Resumen:** demo full-stack, local-first y ejecutable de un SaaS para negocios locales. Incluye asistente conversacional con proveedor intercambiable, flujo de pedidos con importes calculados en servidor y panel de operaciones autenticado.
 
 > **Transparencia:** este repositorio está aislado de la producción. No contiene claves, URLs del proyecto Supabase real, datos de clientes ni buzones personales. El asistente funciona por defecto en **modo mock local**; no se llama a ningún proveedor externo. Checkout, pedidos, reservas y pagos son demostraciones y no mueven dinero ni envían correos.
